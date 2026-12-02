@@ -131,7 +131,7 @@ Released reference data (the paper's benchmark inputs are downloadable from publ
 
 The [UltraMSdata pretraining package](https://github.com/Dsadd4/UltraMS/blob/main/training/README.md) contains the current model architecture, training entry points, configuration and history outputs. It installs separately from the inference package.
 
-The Unsupervised encoder was trained on UltraMSdata in three stages: 5 epochs of masked peak reconstruction, 5 epochs with retention-time prediction, and 11 epochs of joint retention-time and ion-mode training. Both adaptation stages continue masked peak reconstruction and use retention times from UltraMSdata. Joint training uses the ion-mode-balanced subset. The processed Parquet shards and their manifests are available at [Hugging Face](https://huggingface.co/datasets/dsadd4/UltraMSdata).
+The Unsupervised encoder was trained on UltraMSdata in three stages: masked peak reconstruction, retention-time adaptation, and joint retention-time and ion-mode training. The joint stage uses the ion-mode-balanced subset. The processed Parquet shards and their manifests are available at [Hugging Face](https://huggingface.co/datasets/dsadd4/UltraMSdata).
 
 ## Benchmarks
 

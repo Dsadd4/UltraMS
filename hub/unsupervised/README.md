@@ -10,7 +10,7 @@ tags:
 
 UltraMS Unsupervised is a general-purpose MS/MS encoder for spectrum embeddings, similarity comparisons, and downstream fine-tuning. It returns a normalized spectrum-level CLS embedding and can also return embeddings for individual fragment peaks.
 
-Training on [UltraMSdata](https://huggingface.co/datasets/dsadd4/UltraMSdata) began with 5 epochs of masked peak reconstruction, followed by 5 epochs with retention-time prediction and 11 epochs with joint retention-time and ion-mode prediction. Both adaptation stages continued masked peak reconstruction and used retention times from UltraMSdata. The joint stage used its ion-mode-balanced subset.
+Training on [UltraMSdata](https://huggingface.co/datasets/dsadd4/UltraMSdata) began with masked peak reconstruction, followed by retention-time adaptation and joint retention-time and ion-mode training. The joint stage used the ion-mode-balanced subset.
 
 | Output | Value |
 | --- | --- |

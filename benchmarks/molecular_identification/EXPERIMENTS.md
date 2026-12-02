@@ -34,7 +34,7 @@ To run all six single-spectrum methods followed by multiple-spectrum voting and 
 bash benchmarks/molecular_identification/source_code/run_public_molecular_identification.sh "$PWD/ultrams_training" train
 ```
 
-The command downloads the public inputs and trains and evaluates the single-spectrum methods. It also prepares a separate retention-time table from an RT-bearing spectrum record (`ULTRAMS_MSNLIB_RT_SOURCE`) for the label-blind grouping evaluator. The full downloads and neural training require substantial time and GPU memory. The command can resume with the completed input files and encoder test lists.
+The command downloads the public inputs, runs the single-spectrum methods, and evaluates multiple-spectrum voting and label-blind grouping. The full downloads and neural training require substantial time and GPU memory. The command can resume with the completed input files and encoder test lists.
 
 To evaluate the six selected manuscript weights on the full test fold and run both grouping evaluators, use `bash benchmarks/molecular_identification/source_code/run_public_single_spectrum_reported_six_methods.sh "$PWD/ultrams_selected_models"` in a separate workspace.
 

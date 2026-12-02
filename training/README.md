@@ -1,6 +1,6 @@
 # UltraMS pretraining
 
-The from-scratch recipe in this package trains on UltraMSdata in three stages: **masked peak reconstruction (5 epochs) → retention time (5 epochs) → joint retention-time and ion-mode training (11 epochs)**. The latter two stages update all effective model parameters.
+The from-scratch recipe in this package trains on UltraMSdata in three stages: **masked peak reconstruction → retention-time adaptation → joint retention-time and ion-mode training**. Both adaptation stages continue masked peak reconstruction and update all effective model parameters.
 
 All three stages use the processed GNPS/MassIVE UltraMSdata corpus or its ion-mode-balanced subset. Both adaptation stages read retention-time targets from the `RT` column of those Parquet shards. The column stores retention time in seconds, and the training code divides these values by 600 before computing the RT loss.
 
@@ -52,7 +52,7 @@ python -m ultrams_training.data_tools.validate_pretraining_data \
 
 ## Masked peak reconstruction
 
-[`train_pretraining.py`](ultrams_training/train_pretraining.py) and [`ultrams_mpr.json`](ultrams_training/configs/ultrams_mpr.json) run the five-epoch MPR stage on UltraMSdata. Check inputs, then train:
+[`train_pretraining.py`](ultrams_training/train_pretraining.py) and [`ultrams_mpr.json`](ultrams_training/configs/ultrams_mpr.json) run the MPR stage on UltraMSdata. Check inputs, then train:
 
 ```bash
 python -m ultrams_training.train_pretraining \
