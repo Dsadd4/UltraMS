@@ -114,7 +114,7 @@ Pre-trained checkpoints:
 
 | Checkpoint | Training data | Size | Weights |
 | --- | --- | ---: | --- |
-| Unsupervised | UltraMSdata pretraining + retention time | ~0.8 GB | [HF](https://huggingface.co/dsadd4/UltraMS-Unsupervised) |
+| Unsupervised | UltraMSdata and its ion-mode-balanced subset | ~0.8 GB | [HF](https://huggingface.co/dsadd4/UltraMS-Unsupervised) |
 | MoNA contrastive | MoNA contrastive | ~0.8 GB | [HF](https://huggingface.co/dsadd4/UltraMS-MoNA-Contrastive) |
 | Search | UltraAtlas spectrum-to-spectrum contrastive | ~0.8 GB | [HF](https://huggingface.co/dsadd4/UltraMS-Search) |
 
@@ -131,7 +131,7 @@ Released reference data (the paper's benchmark inputs are downloadable from publ
 
 The [UltraMSdata pretraining package](https://github.com/Dsadd4/UltraMS/blob/main/training/README.md) contains the current model architecture, training entry points, configuration and history outputs. It installs separately from the inference package.
 
-The pretraining recipe uses the GNPS/MassIVE-only UltraMSdata corpus and an ion-mode-balanced subset drawn from that same corpus. MSnLib, SpectraVerse, MassSpecGym and MoNA support downstream benchmarks, task-specific contrastive training and UltraAtlas reference spectra. The source-file inventory is public, and the complete processed UltraMSdata shards are available at [Hugging Face](https://huggingface.co/datasets/dsadd4/UltraMSdata).
+The Unsupervised encoder was trained on UltraMSdata in three stages: 5 epochs of masked peak reconstruction, 5 epochs with retention-time prediction, and 11 epochs of joint retention-time and ion-mode training. Both adaptation stages continue masked peak reconstruction and use retention times from UltraMSdata. Joint training uses the ion-mode-balanced subset. The processed Parquet shards and their manifests are available at [Hugging Face](https://huggingface.co/datasets/dsadd4/UltraMSdata).
 
 ## Benchmarks
 

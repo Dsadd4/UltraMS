@@ -4,7 +4,7 @@ All three checkpoints use the UltraMS encoder. `UltraMS.from_pretrained(name)` d
 
 | Model | Load with | Training | `embedding` | Dimension | Maximum spectral peaks |
 | --- | --- | --- | --- | ---: | ---: |
-| [Unsupervised](https://huggingface.co/dsadd4/UltraMS-Unsupervised) | `"unsupervised"` | Self-supervised pretraining on UltraMSdata, followed by retention-time training | Encoder spectrum-level CLS embedding | 1024 | 150 |
+| [Unsupervised](https://huggingface.co/dsadd4/UltraMS-Unsupervised) | `"unsupervised"` | Masked peak reconstruction, retention-time adaptation, and joint retention-time and ion-mode training on UltraMSdata | Encoder spectrum-level CLS embedding | 1024 | 150 |
 | [MoNA contrastive](https://huggingface.co/dsadd4/UltraMS-MoNA-Contrastive) | `"mona"` | Contrastive training on MoNA spectra | Projection of the encoder's CLS embedding | 1024 | 100 |
 | [Search](https://huggingface.co/dsadd4/UltraMS-Search) | `"search"` | Spectrum-to-spectrum contrastive training for the UltraAtlas search model | Projection of the encoder's CLS embedding | 512 | 150 |
 

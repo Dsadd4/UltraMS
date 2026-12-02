@@ -2,7 +2,7 @@
 
 The from-scratch recipe in this package trains on UltraMSdata in three stages: **masked peak reconstruction (5 epochs) → retention time (5 epochs) → joint retention-time and ion-mode training (11 epochs)**. The latter two stages update all effective model parameters.
 
-All three stages use the processed GNPS/MassIVE UltraMSdata corpus or its ion-mode-balanced subset. MSnLib, SpectraVerse, MassSpecGym and MoNA are used in the separate downstream benchmark, contrastive-training and reference-library workflows.
+All three stages use the processed GNPS/MassIVE UltraMSdata corpus or its ion-mode-balanced subset. Both adaptation stages read retention-time targets from the `RT` column of those Parquet shards. The column stores retention time in seconds, and the training code divides these values by 600 before computing the RT loss.
 
 ## Install
 

@@ -8,7 +8,9 @@ tags:
 
 # UltraMS Unsupervised
 
-The general UltraMS MS/MS encoder. UltraMS learned from UltraMSdata through masked peak reconstruction (MPR), followed by retention-time training. This model returns the encoder's normalized spectrum-level CLS embedding.
+UltraMS Unsupervised is a general-purpose MS/MS encoder for spectrum embeddings, similarity comparisons, and downstream fine-tuning. It returns a normalized spectrum-level CLS embedding and can also return embeddings for individual fragment peaks.
+
+Training on [UltraMSdata](https://huggingface.co/datasets/dsadd4/UltraMSdata) began with 5 epochs of masked peak reconstruction, followed by 5 epochs with retention-time prediction and 11 epochs with joint retention-time and ion-mode prediction. Both adaptation stages continued masked peak reconstruction and used retention times from UltraMSdata. The joint stage used its ion-mode-balanced subset.
 
 | Output | Value |
 | --- | --- |
@@ -32,6 +34,6 @@ embedding = model.encode(
 print(embedding.shape)  # (1024,)
 ```
 
-Supply measured spectral peak `m/z` and intensity arrays plus precursor-ion `m/z`. UltraMS requires at least three spectral peaks with positive `m/z`, normalizes intensities by their maximum when positive, and retains the 150 most intense spectral peaks when needed. See the [input format](https://github.com/Dsadd4/UltraMS), [model selection](https://github.com/Dsadd4/UltraMS), and [PyTorch fine-tuning example](https://github.com/Dsadd4/UltraMS).
+Supply measured spectral peak `m/z` and intensity arrays plus precursor-ion `m/z`. UltraMS requires at least three spectral peaks with positive `m/z`, normalizes intensities by their maximum when positive, and retains the 150 most intense spectral peaks when needed. See the [input format](https://github.com/Dsadd4/UltraMS/blob/main/docs/data-format.md), [model selection](https://github.com/Dsadd4/UltraMS/blob/main/docs/model-selection.md), and [PyTorch fine-tuning example](https://github.com/Dsadd4/UltraMS/blob/main/examples/pytorch_finetune.py).
 
 Use `return_peaks=True` in `model.encode(...)` to obtain final encoder embeddings aligned with the retained spectral peaks. The three released checkpoints are in the [UltraMS model family](https://huggingface.co/collections/dsadd4/ultrams-6ab4cfaa860cbbd1f9a6b9b6).
