@@ -31,7 +31,7 @@ To rerun multiple-spectrum voting and label-blind grouping directly from the six
 bash benchmarks/molecular_identification/source_code/run_public_grouping_evaluation.sh "$PWD/ultrams_benchmark_workspace"
 ```
 
-This downloads the released MSnLib table and six reported 57,437-query top-50 lists, builds the retention-time table from an RT-bearing spectrum record, selects the grouping threshold on validation spectra, and executes the original held-out evaluators.
+This downloads the released MSnLib table, its row-aligned retention-time table, and six reported 57,437-query top-50 lists, joins the RT values to the MSnLib rows, selects the grouping threshold on validation spectra, and executes the original held-out evaluators.
 
 [Public inputs and a clean-workspace training route](INPUTS.md) cover the MSnLib UltraMS single-spectrum projection. On Linux with a CUDA GPU, from the repository root:
 

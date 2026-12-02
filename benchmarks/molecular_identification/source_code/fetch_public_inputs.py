@@ -33,6 +33,12 @@ MSNLIB_BENCHMARK_URL = (
     f"https://huggingface.co/datasets/{MSNLIB_BENCHMARK_REPO}/resolve/"
     f"{MSNLIB_BENCHMARK_REVISION}"
 )
+MSNLIB_RT_SOURCE = (
+    "MSnLib/msnlib_rt.csv.gz",
+    f"{MSNLIB_BENCHMARK_URL}/split_A_full_msnlib/msnlib_rt.csv.gz",
+    1_483_069, "sha256",
+    "994053612db874f7ac7985f278e04cc3463f3b93cd649a195bd167c4c6c7d3d8",
+)
 SOURCES = {
     "msnlib": [
         ("MSnLib/MSnLib.csv",
@@ -43,6 +49,7 @@ SOURCES = {
          f"{MSNLIB_BENCHMARK_URL}/MSnLib_candidates.json",
          1_368_264_026, "sha256",
          "125a1cdcc57a3fcef8cc76d5322ac0c434cd09b0bfb9e0c9d28bddf052f45fcc"),
+        MSNLIB_RT_SOURCE,
     ],
     "massspecgym": [
         ("MassSpecGym/MassSpecGym.tsv",
@@ -203,7 +210,7 @@ def main() -> None:
     if args.dataset == "all":
         datasets = SOURCES
     elif args.dataset == "msnlib_spectra":
-        datasets = {"msnlib_spectra": SOURCES["msnlib"][:1]}
+        datasets = {"msnlib_spectra": SOURCES["msnlib"][:1] + [MSNLIB_RT_SOURCE]}
     elif args.dataset in SOURCES:
         datasets = {args.dataset: SOURCES[args.dataset]}
     else:

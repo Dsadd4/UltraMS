@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT="${ULTRAMS_BENCHMARK_ROOT:-}"
 : "${ROOT:?Set ULTRAMS_BENCHMARK_ROOT to the benchmark workspace root}"
 export ULTRAMS_BENCHMARK_ROOT="$ROOT"
+PUBLIC="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPTS="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/original" && pwd)"
 BASE="$ROOT/train/output/comparison/molecular_benchmarks"
 READOUT="$BASE/chemberta_readout_v1/formal_runs"
@@ -11,7 +12,7 @@ GROUPING_DIR="$BASE/label_blind_grouping"
 ORACLE_SUMMARY="$ROOT/train/output/comparison/14_cluster_consensus/cluster_consensus_summary.json"
 if [[ ! -f "$ORACLE_SUMMARY" ]]; then
   mkdir -p "$(dirname "$ORACLE_SUMMARY")"
-  cp "$(dirname "$SCRIPTS")/data/label_blind_grouping/cluster_consensus_summary.json" "$ORACLE_SUMMARY"
+  cp "$PUBLIC/../data/label_blind_grouping/cluster_consensus_summary.json" "$ORACLE_SUMMARY"
 fi
 if [[ ! -f "$ROOT/datasets/MSnLib/MSnLib_with_rt.csv" ]]; then
   python -u "$(dirname "$SCRIPTS")/prepare_msnlib_rt.py" --root "$ROOT"

@@ -1,16 +1,8 @@
-"""Add a retention-time column to the released UltraMS MSnLib table.
+"""Add the published retention-time column to the released MSnLib table.
 
-The released ``MSnLib.csv`` table of the UltraMS MSnLib benchmark release
-(Hugging Face dataset ``dsadd4/UltraMS-MSnLib-Benchmark``; DOI 10.5281/zenodo.23963488) contains
-one row per MSnLib spectrum and the formula-level 80/10/10 ``fold``
-column, but it does not carry retention times. This script joins ``RTINSECONDS``
-values from an RT-bearing spectrum record onto those 560,084 rows by
-(SMILES, first-peak key) and writes ``MSnLib_with_rt.csv``.
-
-Supply that record with ``--rt-source`` (or the ``ULTRAMS_MSNLIB_RT_SOURCE``
-environment variable). Per-spectrum retention times are also released as
-``split_A_full_msnlib/msnlib_rt.csv.gz`` in the benchmark dataset. The joined spectra are derived from the public MSnLib release
-(Brungs et al., Zenodo 11163380, CC BY 4.0).
+The published ``split_A_full_msnlib/msnlib_rt.csv.gz`` table is aligned to
+the 560,084 rows of ``MSnLib.csv`` by ``row_index`` and is the default input.
+The ``--rt-source`` MGF route remains available for local legacy work.
 """
 
 import argparse
@@ -88,16 +80,48 @@ def build_csv_key(row):
     return ','.join(f'{m:.5f}' for m in mzs)
 
 
+def read_released_rt_table(path):
+    """Read the released row-aligned RT table in its published order."""
+    frame = pd.read_csv(path, compression='gzip')
+    if list(frame.columns) != ['row_index', 'rt']:
+        raise ValueError(f'{path}: expected row_index,rt columns')
+    row_index = frame['row_index'].to_numpy()
+    if len(frame) != 560084 or not (row_index == range(560084)).all():
+        raise ValueError(f'{path}: expected 560084 row-aligned RT records')
+    return frame['rt'].astype(float).to_numpy()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True, help='Benchmark workspace root')
     parser.add_argument(
         '--rt-source', type=Path, default=None,
-        help='RT-bearing spectrum record (MGF with RTINSECONDS); defaults to '
-             'ULTRAMS_MSNLIB_RT_SOURCE or datasets/MSnLib/MSnLib_dataset.mgf when present',
+        help='Legacy RT-bearing MGF. The released row-aligned RT table is used by default.',
     )
     args = parser.parse_args()
     source = args.root.resolve() / 'datasets' / 'MSnLib'
+    csv_path = source / 'MSnLib.csv'
+    output_path = source / 'MSnLib_with_rt.csv'
+    released_rt_path = source / 'msnlib_rt.csv.gz'
+
+    if args.rt_source is None and not os.environ.get('ULTRAMS_MSNLIB_RT_SOURCE') and released_rt_path.is_file():
+        df = pd.read_csv(csv_path)
+        rt_vals = read_released_rt_table(released_rt_path)
+        df['rt'] = rt_vals
+        df.to_csv(output_path, index=False)
+        matched = int((rt_vals > 0).sum())
+        audit = {
+            'source_rt_table': str(released_rt_path),
+            'n_spectra': len(df),
+            'n_with_rt': matched,
+            'n_without_rt': len(df) - matched,
+            'n_rt_records': len(rt_vals),
+        }
+        (source / 'MSnLib_rt_conversion.json').write_text(json.dumps(audit, indent=2) + '\n')
+        print(f'Saved to: {output_path}')
+        print(json.dumps(audit, indent=2))
+        return
+
     legacy_default = source / 'MSnLib_dataset.mgf'
     mgf_path = (
         args.rt_source
@@ -114,8 +138,6 @@ def main():
     mgf_path = Path(mgf_path).resolve()
     if not mgf_path.is_file():
         raise SystemExit(f'error: RT source not found: {mgf_path}')
-    csv_path = source / 'MSnLib.csv'
-    output_path = source / 'MSnLib_with_rt.csv'
     mgf_records = parse_mgf_rt(mgf_path)
 
     rt_lookup = {}
